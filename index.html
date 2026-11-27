@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEITH CLOTHING CO.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    COMPLIMENTARY SHIPPING ON ORDERS OVER 2500 EGP
+</div>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#shop">SHOP</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <a href="#home" class="brand">
+        <img src="assets/logo.jpg" alt="NEITH CLOTHING CO.">
+    </a>
+
+    <div class="header-actions">
+
+        <button class="cart-button" onclick="openCart()">
+            BAG <span id="cartCount">0</span>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-image"></div>
+
+    <div class="hero-content">
+
+        <span class="eyebrow">NEITH CLOTHING CO.</span>
+
+        <h1>
+            Wear Your<br>
+            Own Identity.
+        </h1>
+
+        <p>
+            Timeless essentials. Modern identity.
+            Designed to make a difference.
+        </p>
+
+        <a href="#shop" class="primary-btn">
+            DISCOVER COLLECTION
+        </a>
+
+    </div>
+
+    <div class="hero-number">
+        01 / NEW COLLECTION
+    </div>
+
+</section>
+
+
+<!-- BRAND MESSAGE -->
+
+<section class="brand-message" id="about">
+
+    <span class="eyebrow">OUR PHILOSOPHY</span>
+
+    <h2>
+        Less, But Better.
+    </h2>
+
+    <p>
+        We believe that true style doesn't need to be loud.
+        NEITH is about quality, simplicity and individuality.
+    </p>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section class="shop-section" id="shop">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">THE COLLECTION</span>
+            <h2>Latest Pieces</h2>
+        </div>
+
+        <div class="filters">
+
+            <button class="filter-btn active" onclick="filterProducts('all',this)">
+                ALL
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('hoodie',this)">
+                HOODIES
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('sweatshirt',this)">
+                SWEATSHIRTS
+            </button>
+
+            <button class="filter-btn" onclick="filterProducts('polo',this)">
+                POLOS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="products-grid" id="productsGrid"></div>
+
+</section>
+
+
+<!-- BRAND BANNER -->
+
+<section class="banner">
+
+    <div class="banner-content">
+
+        <span>NEITH CLOTHING CO.</span>
+
+        <h2>
+            Define Your<br>
+            Difference.
+        </h2>
+
+        <a href="#shop" class="light-btn">
+            SHOP NOW
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+    <span class="eyebrow">STAY CONNECTED</span>
+
+    <h2>
+        Be Part Of NEITH.
+    </h2>
+
+    <p>
+        Follow us and discover what's next.
+    </p>
+
+    <div class="social-links">
+        <a href="#" id="instagramLink">INSTAGRAM</a>
+        <a href="#" id="facebookLink">FACEBOOK</a>
+        <a href="#" id="tiktokLink">TIKTOK</a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        NEITH
+        <span>CLOTHING CO.</span>
+    </div>
+
+    <p>© 2026 NEITH CLOTHING CO. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+
+<!-- PRODUCT MODAL -->
+
+<div class="modal-overlay" id="productModal">
+
+    <div class="product-modal">
+
+        <button class="close-modal" onclick="closeProductModal()">
+            ×
+        </button>
+
+        <div class="modal-image">
+            <img id="modalImage" src="" alt="">
+        </div>
+
+        <div class="modal-details">
+
+            <span class="eyebrow">NEITH COLLECTION</span>
+
+            <h2 id="modalName"></h2>
+
+            <div class="modal-price" id="modalPrice"></div>
+
+            <p id="modalDescription"></p>
+
+            <h4>SELECT SIZE</h4>
+
+            <div class="size-options" id="sizeOptions"></div>
+
+            <h4>QUANTITY</h4>
+
+            <div class="quantity-control">
+                <button onclick="changeModalQuantity(-1)">−</button>
+                <span id="modalQuantity">1</span>
+                <button onclick="changeModalQuantity(1)">+</button>
+            </div>
+
+            <button class="primary-btn full-btn" onclick="addToCart()">
+                ADD TO BAG
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CART DRAWER -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+
+        <h2>Your Bag</h2>
+
+        <button onclick="closeCart()">×</button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">0 EGP</strong>
+        </div>
+
+        <p>Shipping calculated at checkout.</p>
+
+        <button class="primary-btn full-btn" onclick="goToCheckout()">
+            CHECKOUT
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- CHECKOUT -->
+
+<div class="checkout-overlay" id="checkoutOverlay">
+
+    <div class="checkout-box">
+
+        <button class="close-modal" onclick="closeCheckout()">×</button>
+
+        <span class="eyebrow">NEITH CLOTHING CO.</span>
+
+        <h2>Complete Your Order</h2>
+
+        <form id="checkoutForm">
+
+            <label>Full Name</label>
+            <input type="text" id="customerName" required placeholder="Your full name">
+
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone" required placeholder="01XXXXXXXXX">
+
+            <label>Governorate</label>
+
+            <select id="customerGovernorate" required>
+                <option value="">Select Governorate</option>
+            </select>
+
+            <label>Full Address</label>
+            <textarea id="customerAddress" required placeholder="Your full address"></textarea>
+
+            <label>Additional Notes</label>
+            <textarea id="customerNotes" placeholder="Optional"></textarea>
+
+            <div class="checkout-summary">
+
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="checkoutSubtotal">0 EGP</strong>
+                </div>
+
+                <div>
+                    <span>Shipping</span>
+                    <strong id="checkoutShipping">0 EGP</strong>
+                </div>
+
+                <div class="grand-total">
+                    <span>Total</span>
+                    <strong id="checkoutTotal">0 EGP</strong>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn full-btn">
+                CONFIRM ORDER VIA WHATSAPP
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- SUCCESS -->
+
+<div class="success-screen" id="successScreen">
+
+    <div class="success-content">
+
+        <div class="success-icon">✓</div>
+
+        <span class="eyebrow">NEITH CLOTHING CO.</span>
+
+        <h2>Thank You!</h2>
+
+        <p>
+            Your order has been prepared successfully.
+            Complete sending it through WhatsApp.
+        </p>
+
+        <button class="primary-btn" onclick="finishOrder()">
+            CONTINUE SHOPPING
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
