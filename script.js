@@ -8,7 +8,7 @@
 
 const CONFIG = {
 
-    whatsapp: "201000000000",
+    whatsapp: "201023713311",
 
     instagram: "#",
     facebook: "#",
